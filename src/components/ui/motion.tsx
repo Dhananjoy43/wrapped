@@ -125,8 +125,7 @@ export const Motion = <E extends React.ElementType = "div">({
 }: MotionProps<E>) => {
   const Component = as || "div"
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const MotionTag = motion(Component as any)
+  const MotionTag = motion(Component as React.ComponentType)
   const ref = React.useRef(null)
   const isInView = useInView(ref, { amount: scrollThreshold, once: true })
 

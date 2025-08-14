@@ -8,6 +8,7 @@ import {
   Sheet,
   SheetContent,
   SheetHeader,
+  SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
 
@@ -26,6 +27,7 @@ const MobileNavSheet = ({
       <SheetContent side="right" className="w-72">
         <SheetHeader>
           <SheetHeader>
+            <SheetTitle className="sr-only">Mobile Navigation Menu</SheetTitle>
             <div className="flex items-center">
               <Image src={"/logo.svg"} height={30} width={120} alt="logo" />
             </div>

@@ -20,7 +20,7 @@ export default function FeatureAnalysis() {
                   animation="slideLeft"
                   duration={0.8}
                   delay={0.1}
-                  className="inline-flex items-center space-x-2 rounded-full bg-white/60 py-2 backdrop-blur-sm"
+                  className="inline-flex items-center space-x-2 rounded-full bg-white/60 px-2 py-2 backdrop-blur-sm"
                 >
                   <TrendingUp className="h-4 w-4 text-purple-600" />
                   <span className="text-sm font-medium text-purple-700">

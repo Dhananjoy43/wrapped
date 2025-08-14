@@ -31,7 +31,9 @@ export default function SpendingCoach() {
           src={"/images/hero.png"}
           height={800}
           width={1200}
-          alt="Dashboard"
+          alt="Preview of the spending coach dashboard"
+          priority
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 1200px"
         />
       </Motion>
     </MaxWidthWrapper>

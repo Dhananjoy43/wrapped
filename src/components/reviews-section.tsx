@@ -81,12 +81,12 @@ export default function ReviewsSection() {
       >
         {reviews.map((review, index) => (
           <Motion
-            key={index}
+            key={`${review.name}-${index}`}
             animation="slideUp"
             duration={0.4}
-            delay={0.2 * (index + 1)} // Staggered delay: 0.2s, 0.4s, 0.6s, etc.
+            delay={0.15 * (index + 1)} // Staggered delay: 0.2s, 0.4s, 0.6s, etc.
             scrollTrigger={true}
-            scrollThreshold={0.2}
+            scrollThreshold={0.1}
           >
             <Card className="rounded-2xl border-0 bg-gradient-to-br from-purple-50 to-pink-50 p-6 shadow-xs shadow-rose-500/10 transition-shadow duration-300 hover:shadow-lg">
               <div className="space-y-4">
@@ -111,7 +111,11 @@ export default function ReviewsSection() {
                   </div>
                 </div>
 
-                <div className="flex space-x-1">
+                <div
+                  className="flex space-x-1"
+                  role="img"
+                  aria-label={`${review.rating} out of 5 stars`}
+                >
                   {[...Array(review.rating)].map((_, i) => (
                     <Star
                       key={i}

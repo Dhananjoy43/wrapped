@@ -10,7 +10,7 @@ import { Paragraph } from "@/components/typography/paragraph"
 
 export default function FeatureInsights() {
   return (
-    <MaxWidthWrapper as="section">
+    <MaxWidthWrapper as="section" aria-labelledby="feature-insights-heading">
       <div className="mx-auto max-w-7xl rounded-4xl bg-gradient-to-r from-purple-50 to-pink-50 p-2 md:p-6">
         <Card className="overflow-hidden rounded-3xl border-0 p-0 shadow-2xl">
           <div className="p-4 md:px-12 lg:px-16 lg:pr-0">
@@ -20,7 +20,7 @@ export default function FeatureInsights() {
                   animation="slideLeft"
                   duration={0.8}
                   delay={0.1}
-                  className="inline-flex items-center space-x-2 rounded-full bg-white/60 py-2 backdrop-blur-sm md:px-4"
+                  className="inline-flex items-center space-x-2 rounded-full bg-white/60 py-2 backdrop-blur-sm md:px-2"
                 >
                   <BarChart className="h-4 w-4 text-purple-600" />
                   <span className="text-sm font-medium text-purple-700">
@@ -29,7 +29,9 @@ export default function FeatureInsights() {
                 </Motion>
 
                 <Motion animation="slideLeft" duration={0.8} delay={0.2}>
-                  <Heading as="h2">Clarity Focused Insight Driven</Heading>
+                  <Heading as="h2" id="feature-insights-heading">
+                    Clarity-Focused, Insight-Driven Analysis
+                  </Heading>
                 </Motion>
                 <Motion animation="slideLeft" duration={0.8} delay={0.4}>
                   <Paragraph>
@@ -44,26 +46,32 @@ export default function FeatureInsights() {
                   className="flex flex-wrap gap-2"
                 >
                   <Button
+                    type="button"
                     variant={"outline"}
                     className="flex items-center justify-center"
                   >
                     <Image
                       src="/icon/star.png"
-                      alt="AI Analysis Icon"
+                      alt=""
+                      aria-hidden={true}
                       width={16}
                       height={16}
+                      className="mr-2"
                     />
                     AI Analysis
                   </Button>
                   <Button
+                    type="button"
                     variant={"outline"}
                     className="flex items-center justify-center"
                   >
                     <Image
                       src="/icon/bar-chart.png"
-                      alt="Chart Analysis Icon"
+                      alt=""
+                      aria-hidden={true}
                       width={16}
                       height={16}
+                      className="mr-2"
                     />
                     Chart Analysis
                   </Button>
@@ -78,9 +86,11 @@ export default function FeatureInsights() {
               >
                 <Image
                   src={"/images/clarity-focused-insights.png"}
-                  height={350}
+                  height={500}
                   width={500}
-                  alt="clarity-focused-insights"
+                  alt="Illustration of a clarity-focused insights dashboard"
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  priority
                   className="h-auto w-full"
                 />
               </Motion>

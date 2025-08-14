@@ -1,5 +1,6 @@
 import React from "react"
 import Image from "next/image"
+import Link from "next/link"
 import { Sparkles } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -45,17 +46,23 @@ export default function HeroSection() {
             delay={0.4}
             className="space-x-2"
           >
-            <Button>Register Now</Button>
-            <Button variant={"outline"}>Sign In</Button>
+            <Button asChild>
+              <Link href="/register">Register Now</Link>
+            </Button>
+            <Button asChild variant={"outline"}>
+              <Link href="/signin">Sign In</Link>
+            </Button>
           </Motion>
         </div>
         <Motion animation="slideUp" duration={0.8} delay={0.4}>
           <MaxWidthWrapper className="bg-background z-10 translate-y-10 rounded-3xl px-4 shadow-lg md:-mt-20 md:translate-y-40">
             <Image
-              src={"/images/hero.png"}
+              src="/images/hero.png"
               height={800}
               width={1200}
-              alt="Dashboard"
+              alt="App dashboard showing spending analytics and trends"
+              priority
+              sizes="(max-width: 768px) 100vw, 1200px"
             />
           </MaxWidthWrapper>
         </Motion>

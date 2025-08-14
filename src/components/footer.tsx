@@ -7,9 +7,21 @@ import {
 } from "@tabler/icons-react"
 
 const SOCIAL_LINKS = [
-  { name: "Twitter", url: "/#", icon: <IconBrandX /> },
-  { name: "LinkedIn", url: "/#", icon: <IconBrandLinkedin /> },
-  { name: "GitHub", url: "/#", icon: <IconBrandGithub /> },
+  {
+    name: "Twitter",
+    url: "https://twitter.com/yourprofile",
+    icon: <IconBrandX size={24} aria-hidden="true" />,
+  },
+  {
+    name: "LinkedIn",
+    url: "https://linkedin.com/in/yourprofile",
+    icon: <IconBrandLinkedin size={24} aria-hidden="true" />,
+  },
+  {
+    name: "GitHub",
+    url: "https://github.com/yourprofile",
+    icon: <IconBrandGithub size={24} aria-hidden="true" />,
+  },
 ]
 
 export default function Footer() {
@@ -77,7 +89,7 @@ export default function Footer() {
             </p>
             <div className="flex space-x-4">
               {SOCIAL_LINKS.map((link) => (
-                <Link
+                <a
                   key={link.name}
                   href={link.url}
                   className="text-gray-400 transition-colors hover:text-white"
@@ -86,7 +98,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                 >
                   {link.icon}
-                </Link>
+                </a>
               ))}
             </div>
           </div>

@@ -58,11 +58,11 @@ export default function CompanyLogos() {
             <div className="relative h-full w-full">
               <Image
                 src={company.logo}
-                alt={company.label}
+                alt={`${company.label} logo`}
                 fill
-                sizes="(max-width: 600px) 100px, 150px"
-                style={{ objectFit: "contain" }}
-                className="p-2"
+                sizes="150px"
+                className="object-contain p-2"
+                draggable={false}
               />
             </div>
           </li>

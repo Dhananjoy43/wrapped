@@ -12,13 +12,16 @@ export default function FinalCTA() {
       as="section"
       className="mx-4 mb-8 flex-col overflow-hidden rounded-3xl bg-gradient-to-br from-purple-100 via-pink-100 to-purple-200 p-0 md:mx-auto md:mb-16 md:flex-row lg:pr-0"
     >
-      <div className="w-full space-y-4 p-4 md:w-1/2 md:p-12 lg:p-16">
-        <Motion animation={"slideLeft"} duration={0.8} delay={0.2}>
-          <Heading as="h3" weight="bold">
-            Take Control of Your <br />
-            Spending Experience
-          </Heading>
-        </Motion>
+      <Motion
+        animation="slideLeft"
+        duration={0.8}
+        delay={0.4}
+        className="w-full space-y-4 p-4 md:w-1/2 md:p-12 lg:p-16"
+      >
+        <Heading as="h3" weight="bold">
+          Take Control of Your <br />
+          Spending Experience
+        </Heading>
         <Motion animation="slideLeft" duration={0.8} delay={0.3}>
           <Paragraph>
             Track your spending habits with AI-powered insights, real-time
@@ -26,15 +29,15 @@ export default function FinalCTA() {
           </Paragraph>
         </Motion>
 
-        <Motion animation="slideLeft" duration={0.8} delay={0.4}>
+        <Motion animation="slideLeft" duration={0.8} delay={0.3}>
           <Button size={"lg"}>Start For Free</Button>
         </Motion>
-      </div>
+      </Motion>
 
       <Motion
         animation="slideRight"
         duration={0.8}
-        delay={0.4}
+        delay={0.6}
         className="relative h-80 w-full md:h-[32rem] md:w-1/2"
       >
         <Image

@@ -8,12 +8,18 @@ interface MaxWidthWrapperProps<T extends ElementType = "div"> {
   className?: string
 }
 
+type Props<T extends ElementType = "div"> = Omit<
+  ComponentPropsWithoutRef<T>,
+  keyof MaxWidthWrapperProps<T>
+> &
+  MaxWidthWrapperProps<T>
+
 export const MaxWidthWrapper = <T extends ElementType = "div">({
   as,
   children,
   className,
   ...props
-}: MaxWidthWrapperProps<T> & ComponentPropsWithoutRef<T>) => {
+}: Props<T>) => {
   const Component = as || "div"
 
   return (

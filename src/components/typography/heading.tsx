@@ -39,13 +39,24 @@ const weightStyles: Record<HeadingWeight, string> = {
 }
 
 // Define responsive font sizes and base styles for each heading level
+// Define responsive font sizes and base styles for each heading level
 const levelStyles: Record<HeadingLevel, string> = {
-  h1: "text-4xl md:text-5xl xl:text-6xl font-bold",
-  h2: "text-3xl text-left sm:text-4xl md:text-5xl font-semibold",
-  h3: "text-2xl sm:text-3xl md:text-4xl font-semibold",
-  h4: "text-xl sm:text-2xl font-semibold",
-  h5: "text-lg sm:text-xl font-medium",
-  h6: "text-base sm:text-lg font-medium text-center",
+  h1: "text-4xl md:text-5xl xl:text-6xl",
+  h2: "text-3xl text-left sm:text-4xl md:text-5xl",
+  h3: "text-2xl sm:text-3xl md:text-4xl",
+  h4: "text-xl sm:text-2xl",
+  h5: "text-lg sm:text-xl",
+  h6: "text-base sm:text-lg text-center",
+}
+
+// Define default font weights for each heading level
+const defaultWeights: Record<HeadingLevel, HeadingWeight> = {
+  h1: "bold",
+  h2: "semibold",
+  h3: "semibold",
+  h4: "semibold",
+  h5: "medium",
+  h6: "medium",
 }
 
 export const Heading: React.FC<HeadingProps> = ({
@@ -56,12 +67,14 @@ export const Heading: React.FC<HeadingProps> = ({
   children,
   ...props
 }) => {
+  const finalWeight = weight || defaultWeights[Tag]
+
   return (
     <Tag
       className={cn(
-        levelStyles[Tag], // Base styles with responsive font sizes and weights
+        levelStyles[Tag], // Base styles with responsive font sizes
         variantStyles[variant], // Color variants
-        weight && weightStyles[weight], // Optional weight override
+        weightStyles[finalWeight], // Font weight (default or override)
         "tracking-tight", // Consistent letter spacing
         "mb-2", // Consistent margin-bottom
         className // Custom classes to override or extend
